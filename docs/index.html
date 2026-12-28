@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Local exporter for Claude: save your chats without uploading them</title>
+  <title>Local exporter for Claude: save your chats without passing them to anyone else</title>
   <meta name="description" content="Free, open-source browser extension that saves your Claude chats and projects as PDF, Markdown or HTML, photos included. Everything is made on your computer.">
+  <meta name="theme-color" content="#1f5f5b">
   <link rel="icon" href="img/favicon.png">
   <link rel="canonical" href="https://monchilin81.github.io/exportador-claude-local/">
   <link rel="alternate" hreflang="en" href="https://monchilin81.github.io/exportador-claude-local/">
@@ -12,102 +14,150 @@
   <link rel="stylesheet" href="estilo.css">
   <meta property="og:title" content="Local exporter for Claude">
   <meta property="og:description" content="Free, open-source browser extension that saves your Claude chats and projects as PDF, Markdown or HTML, photos included. Everything is made on your computer.">
-  <meta property="og:image" content="https://monchilin81.github.io/exportador-claude-local/img/proyecto-claro.png">
+  <meta property="og:image" content="https://monchilin81.github.io/exportador-claude-local/img/compartir-en.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<div class="envoltura">
-  <header>
-    <a class="marca" href="./"><img src="img/icono.svg" alt="">Local exporter for Claude</a>
+<div class="portada">
+  <header class="cabecera ancho">
+    <a class="marca" href="./">Local exporter for Claude</a>
     <nav>
       <a href="es/" lang="es" hreflang="es">Español</a>
       <a href="https://github.com/monchilin81/exportador-claude-local">GitHub</a>
     </nav>
   </header>
-
-  <main>
-    <div class="portada">
-      <img class="icono" src="img/icono.svg" alt="">
-      <h1>Save your Claude chats without uploading them.</h1>
-      <p class="entrada">One chat, a whole project or the ones you pick, as PDF, Markdown, HTML, text, CSV or JSON, with its photos and artifacts. The files are made in your browser, not on someone's server.</p>
-      <div class="botones">
-        <a class="boton principal" href="https://github.com/monchilin81/exportador-claude-local/releases/latest/download/exportador-claude-local.zip">Download</a>
-        <a class="boton" href="https://github.com/monchilin81/exportador-claude-local">★ Star on GitHub <span class="cuenta" data-estrellas></span></a>
+  <div class="escena ancho">
+    <div class="dicho">
+      <h1>Save your Claude chats without passing them to anyone else</h1>
+      <p>An extension for Brave and Chrome that turns them into documents, with their photos and artifacts. Your browser does all the work, on your own computer.</p>
+      <div class="acciones"><a class="boton" href="https://github.com/monchilin81/exportador-claude-local/releases/latest/download/exportador-claude-local.zip">Download the extension</a><a href="#instalar">How to install it</a></div>
+      <p class="menor">Free and open source. The extension itself is in Spanish for now.</p>
+    </div>
+    <div class="demo">
+      <fieldset class="chat">
+        <legend>A sample chat in Claude</legend>
+        <label class="mio"><input type="checkbox" checked><span>I want to see this at sunset. How do I split three days?</span><svg class="mini" viewBox="0 60 960 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#f5c391" d="M0 60h960v360H0z"/><circle cx="700" cy="150" r="52" fill="#fff3da"/><path fill="#7fb0b5" d="M0 250h960v60H0z"/><path d="M-6 250L60 212L126 250Z" fill="#a8482f"/><path d="M0 250h120v200h-120z" fill="#c96f4a"/><path d="M16 276h15v24h-15z" fill="#38545a"/><path d="M46 276h15v24h-15z" fill="#38545a"/><path d="M76 276h15v24h-15z" fill="#38545a"/><path d="M104 280L165 242L226 280Z" fill="#a8482f"/><path d="M110 280h110v200h-110z" fill="#e8d9c0"/><path d="M126 306h15v24h-15z" fill="#38545a"/><path d="M153 306h15v24h-15z" fill="#38545a"/><path d="M179 306h15v24h-15z" fill="#38545a"/><path d="M204 235L275 197L346 235Z" fill="#a8482f"/><path d="M210 235h130v200h-130z" fill="#d99a5b"/><path d="M226 261h15v24h-15z" fill="#38545a"/><path d="M259 261h15v24h-15z" fill="#38545a"/><path d="M293 261h15v24h-15z" fill="#38545a"/><path d="M324 290L385 252L446 290Z" fill="#a8482f"/><path d="M330 290h110v200h-110z" fill="#f4ead8"/><path d="M346 316h15v24h-15z" fill="#38545a"/><path d="M373 316h15v24h-15z" fill="#38545a"/><path d="M399 316h15v24h-15z" fill="#38545a"/><path d="M424 262L490 224L556 262Z" fill="#a8482f"/><path d="M430 262h120v200h-120z" fill="#c96f4a"/><path d="M446 288h15v24h-15z" fill="#38545a"/><path d="M476 288h15v24h-15z" fill="#38545a"/><path d="M506 288h15v24h-15z" fill="#38545a"/><path d="M534 300L595 262L656 300Z" fill="#a8482f"/><path d="M540 300h110v200h-110z" fill="#e3c39a"/><path d="M556 326h15v24h-15z" fill="#38545a"/><path d="M583 326h15v24h-15z" fill="#38545a"/><path d="M609 326h15v24h-15z" fill="#38545a"/><path d="M634 275L700 237L766 275Z" fill="#a8482f"/><path d="M640 275h120v200h-120z" fill="#f4ead8"/><path d="M656 301h15v24h-15z" fill="#38545a"/><path d="M686 301h15v24h-15z" fill="#38545a"/><path d="M716 301h15v24h-15z" fill="#38545a"/><path d="M744 305L800 267L856 305Z" fill="#a8482f"/><path d="M750 305h100v200h-100z" fill="#d99a5b"/><path d="M766 331h15v24h-15z" fill="#38545a"/><path d="M789 331h15v24h-15z" fill="#38545a"/><path d="M813 331h15v24h-15z" fill="#38545a"/><path d="M834 270L905 232L976 270Z" fill="#a8482f"/><path d="M840 270h130v200h-130z" fill="#e8d9c0"/><path d="M856 296h15v24h-15z" fill="#38545a"/><path d="M889 296h15v24h-15z" fill="#38545a"/><path d="M923 296h15v24h-15z" fill="#38545a"/></svg></label>
+        <label><input type="checkbox" checked><span>Keep the viewpoint for day one, when there's no rush…</span></label>
+        <label><input type="checkbox" checked><span>Budget per person, in an artifact</span><svg viewBox="0 0 60 35" aria-hidden="true"><path fill="#1f5f5b" d="M8 18h8v12H8zM20 6h8v24h-8zM32 14h8v16h-8zM44 23h8v7h-8z"/></svg></label>
+      </fieldset>
+      <div class="mandos">
+        <fieldset class="formatos"><legend class="oculto">Format</legend><label><input type="radio" name="formato" value="pdf" checked>PDF</label><label><input type="radio" name="formato" value="html">HTML</label><label><input type="radio" name="formato" value="md">Markdown</label><label><input type="radio" name="formato" value="csv">CSV</label><label><input type="radio" name="formato" value="json">JSON</label><label><input type="radio" name="formato" value="txt">Text</label></fieldset>
+        <svg class="flecha" viewBox="0 0 110 100" aria-hidden="true"><path d="M55 10v78M23 56l32 32 32-32"/></svg>
+        <button class="guardar" type="button">Save the sample</button>
       </div>
-      <p class="nota">For Brave and Chrome · Free · MIT license · Interface in Spanish for now</p>
+      <div class="bandeja">
+        <div class="hoja" tabindex="0" role="region" aria-label="The document as it will be saved">
+          <div class="vista">
+            <h2>Three days in Lisbon</h2><p class="dia">14 Nov 2026</p>
+            <article class="tu"><h3>You</h3><svg class="foto" viewBox="0 60 960 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo 1"><path fill="#f5c391" d="M0 60h960v360H0z"/><circle cx="700" cy="150" r="52" fill="#fff3da"/><path fill="#7fb0b5" d="M0 250h960v60H0z"/><path d="M-6 250L60 212L126 250Z" fill="#a8482f"/><path d="M0 250h120v200h-120z" fill="#c96f4a"/><path d="M16 276h15v24h-15z" fill="#38545a"/><path d="M46 276h15v24h-15z" fill="#38545a"/><path d="M76 276h15v24h-15z" fill="#38545a"/><path d="M104 280L165 242L226 280Z" fill="#a8482f"/><path d="M110 280h110v200h-110z" fill="#e8d9c0"/><path d="M126 306h15v24h-15z" fill="#38545a"/><path d="M153 306h15v24h-15z" fill="#38545a"/><path d="M179 306h15v24h-15z" fill="#38545a"/><path d="M204 235L275 197L346 235Z" fill="#a8482f"/><path d="M210 235h130v200h-130z" fill="#d99a5b"/><path d="M226 261h15v24h-15z" fill="#38545a"/><path d="M259 261h15v24h-15z" fill="#38545a"/><path d="M293 261h15v24h-15z" fill="#38545a"/><path d="M324 290L385 252L446 290Z" fill="#a8482f"/><path d="M330 290h110v200h-110z" fill="#f4ead8"/><path d="M346 316h15v24h-15z" fill="#38545a"/><path d="M373 316h15v24h-15z" fill="#38545a"/><path d="M399 316h15v24h-15z" fill="#38545a"/><path d="M424 262L490 224L556 262Z" fill="#a8482f"/><path d="M430 262h120v200h-120z" fill="#c96f4a"/><path d="M446 288h15v24h-15z" fill="#38545a"/><path d="M476 288h15v24h-15z" fill="#38545a"/><path d="M506 288h15v24h-15z" fill="#38545a"/><path d="M534 300L595 262L656 300Z" fill="#a8482f"/><path d="M540 300h110v200h-110z" fill="#e3c39a"/><path d="M556 326h15v24h-15z" fill="#38545a"/><path d="M583 326h15v24h-15z" fill="#38545a"/><path d="M609 326h15v24h-15z" fill="#38545a"/><path d="M634 275L700 237L766 275Z" fill="#a8482f"/><path d="M640 275h120v200h-120z" fill="#f4ead8"/><path d="M656 301h15v24h-15z" fill="#38545a"/><path d="M686 301h15v24h-15z" fill="#38545a"/><path d="M716 301h15v24h-15z" fill="#38545a"/><path d="M744 305L800 267L856 305Z" fill="#a8482f"/><path d="M750 305h100v200h-100z" fill="#d99a5b"/><path d="M766 331h15v24h-15z" fill="#38545a"/><path d="M789 331h15v24h-15z" fill="#38545a"/><path d="M813 331h15v24h-15z" fill="#38545a"/><path d="M834 270L905 232L976 270Z" fill="#a8482f"/><path d="M840 270h130v200h-130z" fill="#e8d9c0"/><path d="M856 296h15v24h-15z" fill="#38545a"/><path d="M889 296h15v24h-15z" fill="#38545a"/><path d="M923 296h15v24h-15z" fill="#38545a"/></svg><p>I want to see this at sunset. How do I split three days?</p></article>
+            <article><h3>Claude</h3><p>Keep the viewpoint for day one, when there's no rush:</p><table><tr><th>Day</th><th>Morning</th><th>Afternoon</th></tr><tr><td>1</td><td>Alfama</td><td>Viewpoint at sunset</td></tr><tr><td>2</td><td>Belém</td><td>Museum and river</td></tr><tr><td>3</td><td>Sintra</td><td>Trip home</td></tr></table></article>
+            <article><h4>Budget per person</h4><svg class="grafica" viewBox="0 0 540 222" role="img" aria-label="Bar chart: flights €110, hotel €240, food €135, transport €32, tickets €48"><path fill="#fff" d="M0 0h540v222H0z"/><g font-family="system-ui,sans-serif" font-size="15" fill="#1c1e1f" text-anchor="middle"><rect x="28" y="124.5" width="72" height="60.5" rx="5" fill="#1f5f5b"/><text x="64" y="117.5">€110</text><text x="64" y="207">Flights</text><rect x="132" y="53" width="72" height="132" rx="5" fill="#1f5f5b"/><text x="168" y="46">€240</text><text x="168" y="207">Hotel</text><rect x="236" y="110.75" width="72" height="74.25" rx="5" fill="#1f5f5b"/><text x="272" y="103.75">€135</text><text x="272" y="207">Food</text><rect x="340" y="167.4" width="72" height="17.6" rx="5" fill="#1f5f5b"/><text x="376" y="160.4">€32</text><text x="376" y="207">Transport</text><rect x="444" y="158.6" width="72" height="26.4" rx="5" fill="#1f5f5b"/><text x="480" y="151.6">€48</text><text x="480" y="207">Tickets</text></g><path d="M16 185h508" stroke="#9aa3a3"/></svg></article>
+          </div>
+          <pre class="codigo" hidden></pre>
+          <p class="vacio" hidden>Tick a message above and it will show up here.</p>
+        </div>
+        <div class="topes" aria-hidden="true"><i></i><i></i></div>
+      </div>
+      <p class="lugar">Your computer</p>
+      <p class="pista">Try it: untick a message, change the format and save the file. It's made right on this page, and it works with your wifi off too.</p>
+      <p class="estado" role="status"></p>
     </div>
-  </main>
+  </div>
 </div>
 
-<div class="captura">
-  <picture><source srcset="img/proyecto-oscuro.png" media="(prefers-color-scheme: dark)"><img src="img/proyecto-claro.png" alt="The export page: a project's chats on the left, formats and options on the right" width="1060" height="779"></picture>
-  <p>Pick the chats, the format and what to include. The screenshots use a made-up trip.</p>
-</div>
-
-<div class="envoltura">
-  <section>
-    <h2>Why it exists</h2>
-    <p>Some exporters build the PDF on their own server, so your messages and photos have to be sent there first. Your browser can do the whole job, so this one does it there.</p>
-    <div class="camino">
-      <div><h3>An exporter with a server</h3><ol><li>Claude</li><li class="flecha" aria-hidden="true">→</li><li>Your browser</li><li class="flecha" aria-hidden="true">→</li><li class="fuera">Their server</li><li class="flecha" aria-hidden="true">→</li><li>Your file</li></ol></div>
-      <div><h3>This one</h3><ol><li>Claude</li><li class="flecha" aria-hidden="true">→</li><li>Your browser</li><li class="flecha" aria-hidden="true">→</li><li class="fin">Your file</li></ol></div>
+<main>
+  <section class="idea">
+    <div class="ancho">
+      <h2>Making a PDF doesn't take a server</h2>
+      <p class="entrada">Some exporters build the document on their own server, so your messages and photos have to be sent there first. Your browser already knows how to do that job. The idea behind this extension is to let it.</p>
+      <div class="caminos">
+        <figure><figcaption>With a server in between</figcaption><svg viewBox="0 0 480 330" role="img" aria-label="The chat goes from Claude to your computer, from there to the exporter's server, and comes back as a document"><rect class="caja " x="20" y="6" width="150" height="50" rx="14"/><text class="" x="95" y="37">Claude</text><rect class="caja f" x="300" y="6" width="170" height="50" rx="14"/><text class="f" x="385" y="37">Their server</text><path class="l" d="M95 78v112M73 168l22 22 22-22"/><path class="l f" d="M150 236h30a36 36 0 0 0 36-36V67a36 36 0 0 1 36-36h28M260 11l20 20-20 20"/><path class="l f" d="M385 78v62M363 118l22 22 22-22"/><rect class="papel" x="360" y="160" width="50" height="62" rx="6"/><path class="renglon" d="M372 177h26M372 191h26M372 205h15"/><path class="l" d="M20 200v62a26 26 0 0 0 26 26h388a26 26 0 0 0 26-26v-62"/><text x="240" y="318">Your computer</text></svg><p>Your chat ends up in one more place, and you can't see what happens to it there.</p></figure>
+        <figure><figcaption>With this extension</figcaption><svg viewBox="0 0 480 330" role="img" aria-label="The chat goes from Claude to your computer, and the document is made there"><rect class="caja " x="20" y="6" width="150" height="50" rx="14"/><text class="" x="95" y="37">Claude</text><path class="l" d="M95 78v112M73 168l22 22 22-22"/><path class="l" d="M150 236h176M304 214l22 22-22 22"/><rect class="papel" x="360" y="205" width="50" height="62" rx="6"/><path class="renglon" d="M372 222h26M372 236h26M372 250h15"/><path class="l" d="M20 200v62a26 26 0 0 0 26 26h388a26 26 0 0 0 26-26v-62"/><text x="240" y="318">Your computer</text></svg><p>The chat reaches your computer, as it does whenever you open it, and the document is made there.</p></figure>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>How it works</h2>
-    <ol class="pasos-visuales">
-      <li><div class="paso-ico"><svg class="ico grande" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></div><span class="num">1</span><h3>Click export in Claude</h3><p>In a chat, in a project or on the home page, to search all your chats.</p></li>
-      <li><div class="paso-ico"><svg class="ico grande" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/></svg></div><span class="num">2</span><h3>Choose</h3><p>Everything or only some chats or messages, and one of six formats.</p></li>
-      <li><div class="paso-ico"><svg class="ico grande" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></div><span class="num">3</span><h3>Save</h3><p>The file is saved on your computer, and the extension checks that nothing is missing.</p></li>
-    </ol>
-    <ul class="extras">
-      <li><svg class="ico peq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l4-4 4 4 3-3 5 4"/></svg>Photos included</li>
-      <li><svg class="ico peq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7M12 20V5M18 20v-9"/></svg>Artifacts saved as pictures, not code</li>
-      <li><svg class="ico peq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Project instructions and files</li>
-      <li><svg class="ico peq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Tells you if something couldn't be read</li>
-    </ul>
-    <div class="galeria">
-      <figure><img src="img/documento.png" alt="An exported chat: the photo, the table and the artifact's chart, all in the document." width="860" height="1056" loading="lazy"><figcaption>An exported chat: the photo, the table and the artifact's chart, all in the document.</figcaption></figure>
+  <section class="elegir">
+    <div class="ancho">
+      <div>
+        <h2>Take one chat, or all of them</h2>
+        <p class="entrada">Search every chat in your account by title, project or date and tick the ones you want. You can also save a whole project, or just a few messages from one chat.</p>
+        <dl>
+        <dt>PDF</dt><dd>to read, print or hand in</dd>
+        <dt>Markdown</dt><dd>for your notes or another AI</dd>
+        <dt>HTML</dt><dd>to open in any browser</dd>
+        <dt>Text</dt><dd>to paste anywhere</dd>
+        <dt>CSV</dt><dd>for a spreadsheet</dd>
+        <dt>JSON</dt><dd>for your own programs</dd>
+        </dl>
+      </div>
+      <picture><source srcset="img/todos-oscuro.png" media="(prefers-color-scheme: dark)"><img src="img/todos-claro.png" alt="The extension listing all chats, with a search box and three ticked, and the formats and options on the right" width="1060" height="779" loading="lazy"></picture>
     </div>
   </section>
 
-  <section>
-    <h2>What it can and can't do</h2>
-    <p>It only reads from claude.ai, where your chats already are, and it never sends or changes anything there. The page that makes the documents has its internet access blocked, and your browser enforces that. No account, no analytics, no servers, and no access to your history, tabs or other sites.</p>
-    <p>When you install it, the browser says it can read and change your data on claude.ai: that's how it reads the chats. The exported files aren't encrypted, so keep them as safe as the chats themselves.</p>
+  <section class="resultado">
+    <div class="ancho">
+      <img src="img/documento.png" alt="A chat exported by the extension: the photo, the table and the artifact's chart, in one document" width="860" height="1056" loading="lazy">
+      <div class="texto">
+        <h2>It looks the way you remember it</h2>
+        <ul>
+        <li><h3>Photos where you put them</h3><p>Inside the document, or numbered in a folder next to it.</p></li>
+        <li><h3>Artifacts as pictures</h3><p>A chart is saved as a chart, not as a page of code.</p></li>
+        <li><h3>The whole project</h3><p>Its instructions and files come along with the chats.</p></li>
+        <li><h3>A check at the end</h3><p>It compares the document with what Claude gave it and tells you if anything is missing.</p></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>Install</h2>
-    <ol class="pasos">
-      <li><a href="https://github.com/monchilin81/exportador-claude-local/releases/latest/download/exportador-claude-local.zip">Download the zip</a> and unzip it into a folder you'll keep. <strong>Don't move or delete that folder</strong>: the browser runs the extension from it. You can delete the zip.</li>
-      <li>Open <code>brave://extensions</code> (or <code>chrome://extensions</code>) and turn on <strong>Developer mode</strong>.</li>
-      <li>Click <strong>Load unpacked</strong> and choose the <code>exportador-claude-local</code> folder.</li>
-      <li>Reload Claude if it was already open.</li>
-    </ol>
+  <section class="confianza">
+    <div class="ancho">
+      <h2>Don't take my word for it</h2>
+      <p class="entrada">Everything I say about privacy can be checked in the code, which is public.</p>
+      <dl class="pruebas">
+      <div><dt>It only reads, and only from claude.ai</dt><dd>That's where your chats already are. It doesn't send or change anything there. All of its network access is in <a href="https://github.com/monchilin81/exportador-claude-local/blob/main/lector.js">lector.js</a>.</dd></div>
+      <div><dt>The page that makes the documents is offline</dt><dd>Its connections are blocked in <a href="https://github.com/monchilin81/exportador-claude-local/blob/main/manifest.json">manifest.json</a>, and the browser enforces that.</dd></div>
+      <div><dt>No account, no analytics, no server</dt><dd>It doesn't ask for access to your history, your tabs or other sites. This page doesn't load anything from other sites or track you either.</dd></div>
+      <div><dt>The warning you'll see</dt><dd>When you install it, the browser says it can read and change your data on claude.ai. It needs that access to read your chats.</dd></div>
+      <div><dt>What's up to you</dt><dd>The saved files aren't encrypted. Keep them as safe as the chats themselves.</dd></div>
+      </dl>
+    </div>
   </section>
 
-  <section>
-    <h2>Good to know</h2>
-    <ul class="limites">
-      <li>The PDF is saved from the browser's print window, and a whole project comes out as a single PDF. In the other formats you can get one file per chat.</li>
+  <section class="instalar" id="instalar">
+    <div class="ancho">
+      <h2>Install it in four steps</h2>
+      <p class="entrada">It isn't in the Chrome Web Store, so you load it by hand. You only do this once.</p>
+      <ol>
+      <li><p><a href="https://github.com/monchilin81/exportador-claude-local/releases/latest/download/exportador-claude-local.zip">Download the zip</a> and unzip it into a folder you'll keep. The browser runs the extension from there, so don't move or delete it.</p></li>
+      <li><p>Open <code>brave://extensions</code> or <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</p></li>
+      <li><p>Click <strong>Load unpacked</strong> and choose the <code>exportador-claude-local</code> folder.</p></li>
+      <li><p>Reload Claude. The <strong>Exportar</strong> button is at the bottom right.</p></li>
+      </ol>
+      <a class="boton" href="https://github.com/monchilin81/exportador-claude-local/releases/latest/download/exportador-claude-local.zip">Download the extension</a>
+    </div>
+  </section>
+
+  <section class="saber">
+    <div class="ancho">
+      <h2>Good to know</h2>
+      <ul>
+      <li>The PDF is saved from the browser's print window, and several chats come out as a single PDF. In the other formats you can get one file per chat.</li>
       <li>Artifacts are saved as a still picture, so their buttons don't work.</li>
       <li>In Markdown, photos go in a folder next to the text. Keep them together.</li>
       <li>It doesn't export Cowork, temporary or shared chats.</li>
+      <li>It doesn't update itself. To get a new version, download the zip again.</li>
       <li>It uses claude.ai's internal addresses, which aren't public. If Claude changes them, the extension will need an update.</li>
-    </ul>
+      </ul>
+    </div>
   </section>
+</main>
 
-  <section>
-    <h2>Free and open source</h2>
-    <p>It's free and MIT licensed, and you can read all of its code. If something fails, open an issue on GitHub, without pasting private chats.</p>
-    <div class="botones"><a class="boton" href="https://github.com/monchilin81/exportador-claude-local">★ Star on GitHub <span class="cuenta" data-estrellas></span></a></div>
-  </section>
-</div>
-
-<footer>
-  <div class="envoltura">Made by Monchilin (<a href="https://www.damianvidalc.com">damianvidalc.com</a>), a biomedical engineering student. Not affiliated with Anthropic. Claude is a trademark of Anthropic.</div>
+<footer class="pie ancho">
+  <p>If something fails, <a href="https://github.com/monchilin81/exportador-claude-local/issues">open an issue on GitHub</a>, without pasting private chats. If you find it useful, <a href="https://github.com/monchilin81/exportador-claude-local">leave it a star</a>.</p>
+  <p>Made by Monchilin (<a href="https://www.damianvidalc.com">damianvidalc.com</a>), a biomedical engineering student. MIT license. The screenshots and the sample use made-up chats. Not affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
 </footer>
-<script src="estrellas.js" defer></script>
+<script type="application/json" id="datos">{"titulo": "Three days in Lisbon", "fecha": "14 Nov 2026", "foto": "photos/photo-01.svg", "grafica": "artifacts/budget.svg", "hecho": "Saved in your downloads: %", "columnas": ["number", "who", "message"], "claves": ["title", "messages", "who", "text"], "mensajes": [{"quien": "You", "foto": true, "md": "![Photo 1](photos/photo-01.svg)\n\nI want to see this at sunset. How do I split three days?", "txt": "[Photo 1 (photos/photo-01.svg)]\nI want to see this at sunset. How do I split three days?"}, {"quien": "Claude", "md": "Keep the viewpoint for day one, when there's no rush:\n\n| Day | Morning | Afternoon |\n|---|---|---|\n| 1 | Alfama | Viewpoint at sunset |\n| 2 | Belém | Museum and river |\n| 3 | Sintra | Trip home |", "txt": "Keep the viewpoint for day one, when there's no rush:\nDay | Morning | Afternoon\n1 | Alfama | Viewpoint at sunset\n2 | Belém | Museum and river\n3 | Sintra | Trip home"}, {"quien": "Claude", "grafica": true, "md": "**Budget per person**\n\n![Budget per person](artifacts/budget.svg)", "txt": "[Budget per person (artifacts/budget.svg)]"}]}</script>
+<script src="ejemplo.js" defer></script>
 </body>
 </html>

@@ -37,6 +37,11 @@ const chats = titulos.map((name, k) => {
   return { uuid: id(10 + k), name, created_at: f, updated_at: f, project_uuid: PROY, project: { uuid: PROY, name: NOMBRE }, chat_messages: ms, current_leaf_message_uuid: ms.at(-1).uuid };
 });
 
+// Para «Todos tus chats»: los del viaje mezclados con otros, unos de otro proyecto y otros sueltos.
+const P2 = id(3), COCINA = 'Cocina entre semana';
+const otros = [['Correo para pedir una beca'], ['Lentejas para cuatro días', 1], ['La derivada, con un ejemplo'], ['Ideas de regalo para mi abuela'], ['Qué hago con medio calabacín', 1], ['Comparar dos portátiles']].map(([name, c], k) => ({
+  uuid: id(30 + k), name, updated_at: `2026-11-${String(14 - k).padStart(2, '0')}T0${8 - k}:40:00Z`, project_uuid: c ? P2 : null, project: c ? { uuid: P2, name: COCINA } : null }));
+
 let FOTO;
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', `${dir}/k`, '-out', `${dir}/c`, '-days', '2', '-subj', '/CN=claude.ai'], { stdio: 'ignore' });
 const srv = https.createServer({ key: readFileSync(`${dir}/k`), cert: readFileSync(`${dir}/c`) }, (q, r) => {
@@ -44,7 +49,8 @@ const srv = https.createServer({ key: readFileSync(`${dir}/k`), cert: readFileSy
   const js = (d, s = 200) => { r.writeHead(s, { 'content-type': 'application/json' }); r.end(JSON.stringify(d)); };
   if (q.headers.host !== 'claude.ai') return js({}, 404);
   if (!p.startsWith('/api/')) { r.writeHead(200, { 'content-type': 'text/html', 'set-cookie': `lastActiveOrg=${ORG}; Path=/; Secure` }); return r.end('<!doctype html><title>Prueba</title>'); }
-  if (p.endsWith('/projects')) return js([{ uuid: PROY, name: NOMBRE }]);
+  if (p.endsWith('/projects')) return js([{ uuid: PROY, name: NOMBRE }, { uuid: P2, name: COCINA }]);
+  if (p.endsWith('/chat_conversations_v2')) return js({ data: [...chats.map(({ chat_messages, ...c }) => c), ...otros], has_more: false });
   if (p.endsWith(`/projects/${PROY}`)) return js({ uuid: PROY, name: NOMBRE });
   if (p.endsWith('/conversations_v2')) return js({ data: chats.map(({ chat_messages, ...c }) => c), pagination: { has_more: false } });
   if (p.endsWith('/docs') || p.endsWith('/files')) return js([]);
@@ -68,7 +74,17 @@ try {
   const baja = e.waitForEvent('download'); await e.click('#exportar'); const z = path.join(dir, 'x.zip'); await (await baja).saveAs(z);
   console.log(await e.textContent('#estado'));
   execFileSync('ditto', ['-x', '-k', z, `${dir}/x`]);
+  await e.click('#todos'); await e.waitForSelector('#filtro:not([hidden])'); await e.waitForSelector('#filas li');
+  for (const x of ['Presupuesto y plan', 'Correo para pedir', 'Lentejas']) await e.locator('#filas label', { hasText: x }).click();
+  await e.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await e.mouse.move(2, 2);
+  for (const c of ['light', 'dark']) { await e.emulateMedia({ colorScheme: c }); await e.waitForTimeout(200); await e.screenshot({ path: `${IMG}/todos-${c === 'light' ? 'claro' : 'oscuro'}.png` }); }
   const otro = await chromium.launch({ executablePath: process.env.CHROMIUM });
   const doc = await otro.newPage({ viewport: { width: 860, height: 1056 }, deviceScaleFactor: 2, colorScheme: 'light' });
-  await doc.goto(pathToFileURL(`${dir}/x/${titulos[0]}.html`).href); await doc.screenshot({ path: `${IMG}/documento.png` }); await otro.close();
+  await doc.goto(pathToFileURL(`${dir}/x/${titulos[0]}.html`).href); await doc.screenshot({ path: `${IMG}/documento.png` });
+  // Lo que se ve al compartir el enlace de la web: su portada.
+  for (const [len, ruta] of [['en', 'index.html'], ['es', 'es/index.html']]) {
+    const w = await otro.newPage({ viewport: { width: 1500, height: 788 }, deviceScaleFactor: 0.8, reducedMotion: 'reduce' });
+    await w.goto(pathToFileURL(path.join(RAIZ, 'docs', ruta)).href); await w.waitForTimeout(500); await w.screenshot({ path: `${IMG}/compartir-${len}.png` });
+  }
+  await otro.close();
 } finally { await ctx.close(); srv.close(); }
