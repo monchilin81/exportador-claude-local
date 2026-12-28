@@ -1,0 +1,39 @@
+:root{color-scheme:light dark;--f:#f6f7f7;--p:#fff;--t:#1c1e1f;--s:#5d6467;--l:#dbdfdf;--a:#1f5f5b;--at:#fff;--m:#e8f0ef;--e:#a1352b}
+@media (prefers-color-scheme:dark){:root{--f:#17191a;--p:#1f2224;--t:#e8e9e7;--s:#a2a8aa;--l:#363b3e;--a:#7fc4bd;--at:#10201e;--m:#24322f;--e:#f0958c}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--f)}body{margin:0}
+#app{font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--t);max-width:68rem;margin:0 auto;padding:28px 24px;min-height:100vh;display:flex;flex-direction:column;gap:20px}
+#doc{display:none}
+h1{font-size:24px;line-height:1.25;margin:0;font-weight:650;overflow-wrap:anywhere}
+.suave{color:var(--s);font-size:13px;margin:0}.cabeza .suave{margin-top:4px}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:24px;align-items:start;flex:1}
+.lista,.opciones{background:var(--p);border:1px solid var(--l);border-radius:10px}
+.barra{display:flex;flex-wrap:wrap;gap:8px 12px;padding:12px;border-bottom:1px solid var(--l);position:sticky;top:0;background:var(--p);border-radius:10px 10px 0 0;z-index:1}
+input[type=search]{flex:1 1 11rem;min-width:0}
+input[type=search],select{font:inherit;color:inherit;background:var(--f);border:1px solid var(--l);border-radius:6px;padding:6px 8px}
+.rapidos{display:flex;gap:4px;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:transparent;border:1px solid var(--l);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{background:var(--m)}button:disabled{opacity:.5;cursor:default}
+.enlace{border:0;padding:0;margin-bottom:6px;color:var(--a);text-decoration:underline;text-underline-offset:3px;background:none!important}
+.principal{background:var(--a);border-color:var(--a);color:var(--at);font-weight:600;padding:10px 14px;width:100%}.principal:hover{background:var(--a);filter:brightness(.92)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+input[type=checkbox],input[type=radio]{accent-color:var(--a);margin:0;flex:none}
+#filas{list-style:none;margin:0;padding:4px}
+#filas label{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:6px;cursor:pointer;user-select:none}
+#filas label:hover{background:var(--m)}#filas input{margin-top:4px}
+#filas span{min-width:0;flex:1}#filas b{font-weight:550;display:block;overflow-wrap:anywhere}
+#filas small{color:var(--s);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#filas button{width:100%;text-align:left;border:0;padding:10px}
+.vacio{padding:36px 24px;color:var(--s);max-width:34rem}.vacio p{margin:0 0 10px}.vacio ol{margin:0;padding-left:1.3em}
+.opciones{position:sticky;top:20px;padding:16px;display:grid;gap:18px;max-height:calc(100vh - 150px);overflow:auto}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.opciones label{display:flex;gap:9px;align-items:center;font-size:14px}.campo{justify-content:space-between}.campo select{max-width:11rem}
+.formatos{grid-template-columns:repeat(3,1fr);gap:6px}.formatos label{position:relative}
+.formatos input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.formatos span{flex:1;text-align:center;border:1px solid var(--l);border-radius:6px;padding:7px 4px}
+.formatos input:checked+span{background:var(--m);border-color:var(--a);font-weight:600}.formatos input:focus-visible+span{outline:2px solid var(--a);outline-offset:2px}
+.accion{display:grid;gap:8px;position:sticky;bottom:-16px;background:var(--p);padding:12px 0 16px;margin-bottom:-16px;border-top:1px solid var(--l)}
+progress{width:100%;accent-color:var(--a)}#estado{margin:0;font-size:14px}#estado:empty,#pista:empty{display:none}
+#fallos{margin:0;padding-left:1.2em;color:var(--e);font-size:13px;max-height:9rem;overflow:auto;overflow-wrap:anywhere}
+@media (max-width:760px){.cuerpo{grid-template-columns:minmax(0,1fr)}.opciones{position:static;max-height:none}#app{padding:16px}}
+@media print{html{background:none}#app,.taller{display:none!important}#doc{display:block}}

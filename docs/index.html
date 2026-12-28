@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local exporter for Claude: save your chats without uploading them</title>
+  <meta name="description" content="Free, open-source browser extension that saves your Claude chats and projects as PDF, Markdown or HTML, photos included. Everything is made on your computer.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="canonical" href="https://monchilin81.github.io/exportador-claude-local/">
+  <link rel="alternate" hreflang="en" href="https://monchilin81.github.io/exportador-claude-local/">
+  <link rel="alternate" hreflang="es" href="https://monchilin81.github.io/exportador-claude-local/es/">
+  <link rel="stylesheet" href="estilo.css">
+  <meta property="og:title" content="Local exporter for Claude">
+  <meta property="og:description" content="Free, open-source browser extension that saves your Claude chats and projects as PDF, Markdown or HTML, photos included. Everything is made on your computer.">
+  <meta property="og:image" content="https://monchilin81.github.io/exportador-claude-local/img/proyecto-claro.png">
+</head>
+<body>
+<div class="envoltura">
+  <header>
+    <a class="marca" href="./"><img src="img/icono.svg" alt="">Local exporter for Claude</a>
+    <nav>
+      <a href="es/" lang="es" hreflang="es">Español</a>
+      <a href="https://github.com/monchilin81/exportador-claude-local">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="portada">
+      <img class="icono" src="img/icono.svg" alt="">
+      <h1>Save your Claude chats without uploading them.</h1>
+      <p class="entrada">One chat or a whole project, as PDF, Markdown, HTML, text, CSV or JSON, with its photos and artifacts. The files are made in your browser, not on someone's server.</p>
+      <div class="botones">
+        <a class="boton principal" href="https://github.com/monchilin81/exportador-claude-local/releases/latest/download/exportador-claude-local.zip">Download</a>
+        <a class="boton" href="https://github.com/monchilin81/exportador-claude-local">★ Star on GitHub <span class="cuenta" data-estrellas></span></a>
+      </div>
+      <p class="nota">For Brave and Chrome · Free · MIT license · Interface in Spanish for now</p>
+    </div>
+  </main>
+</div>
+
+<div class="captura">
+  <picture><source srcset="img/proyecto-oscuro.png" media="(prefers-color-scheme: dark)"><img src="img/proyecto-claro.png" alt="The export page: a project's chats on the left, formats and options on the right" width="1060" height="779"></picture>
+  <p>Pick the chats, the format and what to include. The screenshots use a made-up trip.</p>
+</div>
+
+<div class="envoltura">
+  <section>
+    <h2>Why it exists</h2>
+    <p>Some exporters build the PDF on their own server, so your messages and photos have to be sent there first. Your browser can do the whole job, so this one does it there.</p>
+    <div class="camino">
+      <div><h3>An exporter with a server</h3><ol><li>Claude</li><li class="flecha" aria-hidden="true">→</li><li>Your browser</li><li class="flecha" aria-hidden="true">→</li><li class="fuera">Their server</li><li class="flecha" aria-hidden="true">→</li><li>Your file</li></ol></div>
+      <div><h3>This one</h3><ol><li>Claude</li><li class="flecha" aria-hidden="true">→</li><li>Your browser</li><li class="flecha" aria-hidden="true">→</li><li class="fin">Your file</li></ol></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="pasos-visuales">
+      <li><div class="paso-ico"><svg class="ico grande" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></div><span class="num">1</span><h3>Open a chat or a project</h3><p>In claude.ai, click the export button at the bottom right.</p></li>
+      <li><div class="paso-ico"><svg class="ico grande" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/></svg></div><span class="num">2</span><h3>Choose</h3><p>Everything or only some chats or messages, and one of six formats.</p></li>
+      <li><div class="paso-ico"><svg class="ico grande" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></div><span class="num">3</span><h3>Save</h3><p>The file is saved on your computer, and the extension checks that nothing is missing.</p></li>
+    </ol>
+    <ul class="extras">
+      <li><svg class="ico peq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l4-4 4 4 3-3 5 4"/></svg>Photos included</li>
+      <li><svg class="ico peq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7M12 20V5M18 20v-9"/></svg>Artifacts saved as pictures, not code</li>
+      <li><svg class="ico peq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Project instructions and files</li>
+      <li><svg class="ico peq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Tells you if something couldn't be read</li>
+    </ul>
+    <div class="galeria">
+      <figure><img src="img/documento.png" alt="An exported chat: the photo, the table and the artifact's chart, all in the document." width="860" height="1056" loading="lazy"><figcaption>An exported chat: the photo, the table and the artifact's chart, all in the document.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it can and can't do</h2>
+    <p>It only reads from claude.ai, where your chats already are, and it never sends or changes anything there. The page that makes the documents has its internet access blocked, and your browser enforces that. No account, no analytics, no servers, and no access to your history, tabs or other sites.</p>
+    <p>When you install it, the browser says it can read and change your data on claude.ai: that's how it reads the chats. The exported files aren't encrypted, so keep them as safe as the chats themselves.</p>
+  </section>
+
+  <section>
+    <h2>Install</h2>
+    <ol class="pasos">
+      <li><a href="https://github.com/monchilin81/exportador-claude-local/releases/latest/download/exportador-claude-local.zip">Download the zip</a> and unzip it into a folder you'll keep. <strong>Don't move or delete that folder</strong>: the browser runs the extension from it. You can delete the zip.</li>
+      <li>Open <code>brave://extensions</code> (or <code>chrome://extensions</code>) and turn on <strong>Developer mode</strong>.</li>
+      <li>Click <strong>Load unpacked</strong> and choose the <code>exportador-claude-local</code> folder.</li>
+      <li>Reload Claude if it was already open.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <ul class="limites">
+      <li>The PDF is saved from the browser's print window, and a whole project comes out as a single PDF. In the other formats you can get one file per chat.</li>
+      <li>Artifacts are saved as a still picture, so their buttons don't work.</li>
+      <li>In Markdown, photos go in a folder next to the text. Keep them together.</li>
+      <li>It doesn't export Cowork, temporary or shared chats.</li>
+      <li>It uses claude.ai's internal addresses, which aren't public. If Claude changes them, the extension will need an update.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Free and open source</h2>
+    <p>It's free and MIT licensed, and you can read all of its code. If something fails, open an issue on GitHub, without pasting private chats.</p>
+    <div class="botones"><a class="boton" href="https://github.com/monchilin81/exportador-claude-local">★ Star on GitHub <span class="cuenta" data-estrellas></span></a></div>
+  </section>
+</div>
+
+<footer>
+  <div class="envoltura">Made by Monchilin (<a href="https://www.damianvidalc.com">damianvidalc.com</a>), a biomedical engineering student. Not affiliated with Anthropic. Claude is a trademark of Anthropic.</div>
+</footer>
+<script src="estrellas.js" defer></script>
+</body>
+</html>

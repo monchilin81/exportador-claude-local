@@ -1,0 +1,10 @@
+import * as React from 'react';
+import * as ReactDOM from 'react-dom';
+import * as cliente from 'react-dom/client';
+import * as Recharts from 'recharts';
+import * as Lucide from 'lucide-react';
+import * as d3 from 'd3';
+import _ from 'lodash';
+const DOM = { ...ReactDOM, ...cliente };
+Object.assign(window, { React, ReactDOM: DOM, Recharts, LucideReact: Lucide, lucideReact: Lucide, d3, _ });
+window.__modulos = { react: React, 'react-dom': DOM, 'react-dom/client': DOM, recharts: Recharts, 'lucide-react': Lucide, d3, lodash: _ };

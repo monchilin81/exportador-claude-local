@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exportar de Claude</title>
+<link rel="icon" href="iconos/32.png">
+<link rel="stylesheet" href="exportar.css">
+<style id="estilo-doc"></style>
+<script type="module" src="exportar.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="cabeza">
+    <div>
+      <button type="button" id="volver" class="enlace" hidden>Ver el proyecto entero</button>
+      <h1 id="titulo">Exportar de Claude</h1>
+      <p id="detalle" class="suave"></p>
+    </div>
+  </header>
+
+  <main class="cuerpo">
+    <section class="lista" aria-label="Qué exportar">
+      <div class="barra" id="barra" hidden>
+        <input type="search" id="buscar" placeholder="Buscar" aria-label="Buscar en la lista">
+        <div class="rapidos" id="rapidos"></div>
+      </div>
+      <ul id="filas"></ul>
+      <div id="vacio" class="vacio"><p>Leyendo…</p></div>
+    </section>
+
+    <form class="opciones" id="opciones" hidden>
+      <fieldset class="formatos">
+        <legend>Formato</legend>
+        <label><input type="radio" name="formato" value="pdf"><span>PDF</span></label>
+        <label><input type="radio" name="formato" value="md"><span>Markdown</span></label>
+        <label><input type="radio" name="formato" value="html"><span>HTML</span></label>
+        <label><input type="radio" name="formato" value="txt"><span>Texto</span></label>
+        <label><input type="radio" name="formato" value="csv"><span>CSV</span></label>
+        <label><input type="radio" name="formato" value="json"><span>JSON</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Incluir</legend>
+        <label><input type="checkbox" name="fotos"> Fotos</label>
+        <label><input type="checkbox" name="artefactos"> Artefactos y documentos creados</label>
+        <label><input type="checkbox" name="archivos"> Archivos adjuntos (PDF, Word…)</label>
+        <label data-vista="proyecto"><input type="checkbox" name="contexto"> Instrucciones y archivos del proyecto</label>
+        <label><input type="checkbox" name="fuentes"> Fuentes web</label>
+        <label><input type="checkbox" name="fechas"> Fechas y horas</label>
+        <label><input type="checkbox" name="pensamiento"> Razonamiento</label>
+        <label><input type="checkbox" name="pasos"> Pasos internos de Claude (técnico)</label>
+        <label><input type="checkbox" name="codigoVisual"> Código de los artefactos dibujados</label>
+      </fieldset>
+
+      <fieldset data-formato="pdf html md txt csv json" id="aspecto">
+        <legend>Ajustes</legend>
+        <label class="campo" data-vista="proyecto" data-formato="md html txt csv json">Chats
+          <select name="unir"><option value="no">Un archivo por chat</option><option value="si">Todos en un archivo</option></select></label>
+        <label class="campo" data-formato="md">Fotos
+          <select name="fotosMarkdown"><option value="carpeta">En una carpeta</option><option value="dentro">Incrustadas</option></select></label>
+        <label class="campo" data-formato="pdf">Papel
+          <select name="papel"><option value="A4">A4</option><option value="letter">Carta</option></select></label>
+        <label class="campo" data-formato="pdf html">Letra
+          <select name="fuente"><option value="sans">Normal</option><option value="serif">Con serifa</option></select></label>
+        <label class="campo" data-formato="pdf html">Tamaño
+          <select name="letra"><option>9</option><option>10</option><option>11</option><option>12</option><option>14</option></select></label>
+        <label data-formato="pdf html"><input type="checkbox" name="indice"> Índice</label>
+        <label data-formato="pdf"><input type="checkbox" name="numeros"> Número de página</label>
+        <label data-formato="pdf"><input type="checkbox" name="saltoPagina"> Página nueva en cada pregunta</label>
+        <label data-formato="pdf html"><input type="checkbox" name="oscuro"> Fondo oscuro</label>
+        <label class="campo">Nombre
+          <select name="nombre"><option value="titulo">Título</option><option value="titulo-fecha">Título y fecha</option><option value="fecha-titulo">Fecha y título</option></select></label>
+      </fieldset>
+
+      <div class="accion">
+        <button type="submit" id="exportar" class="principal">Exportar</button>
+        <button type="button" id="copiar" hidden>Copiar</button>
+        <button type="button" id="cancelar" hidden>Cancelar</button>
+        <progress id="progreso" hidden></progress>
+        <p id="estado" role="status"></p>
+        <ul id="fallos" hidden></ul>
+        <p class="suave" id="pista"></p>
+      </div>
+    </form>
+  </main>
+  <footer class="suave">Esta página tiene bloqueado el acceso a internet. Los chats se leen de tu pestaña de Claude y se guardan en tu ordenador.</footer>
+</div>
+<div id="doc" class="doc"></div>
+</body>
+</html>
