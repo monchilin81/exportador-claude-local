@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Exportador local para Claude",
   "description": "Guarda tus chats y proyectos de Claude en PDF, Markdown, HTML, texto, CSV o JSON, con sus fotos. Sin servidores: nada sale de tu ordenador.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "minimum_chrome_version": "131",
   "icons": {
     "16": "iconos/16.png",

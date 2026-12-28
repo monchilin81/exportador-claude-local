@@ -13,7 +13,11 @@
 <div id="app">
   <header class="cabeza">
     <div>
-      <button type="button" id="volver" class="enlace" hidden>Ver el proyecto entero</button>
+      <nav id="ir" class="ir" aria-label="Cambiar de lista" hidden>
+        <button type="button" id="volver" class="enlace">Ver el proyecto entero</button>
+        <button type="button" id="todos" class="enlace">Ver todos los chats</button>
+        <button type="button" id="proyectos" class="enlace">Elegir un proyecto entero</button>
+      </nav>
       <h1 id="titulo">Exportar de Claude</h1>
       <p id="detalle" class="suave"></p>
     </div>
@@ -23,6 +27,7 @@
     <section class="lista" aria-label="Qué exportar">
       <div class="barra" id="barra" hidden>
         <input type="search" id="buscar" placeholder="Buscar" aria-label="Buscar en la lista">
+        <select id="filtro" aria-label="Qué chats ver" hidden></select>
         <div class="rapidos" id="rapidos"></div>
       </div>
       <ul id="filas"></ul>
@@ -55,7 +60,7 @@
 
       <fieldset data-formato="pdf html md txt csv json" id="aspecto">
         <legend>Ajustes</legend>
-        <label class="campo" data-vista="proyecto" data-formato="md html txt csv json">Chats
+        <label class="campo" data-vista="proyecto todos" data-formato="md html txt csv json">Chats
           <select name="unir"><option value="no">Un archivo por chat</option><option value="si">Todos en un archivo</option></select></label>
         <label class="campo" data-formato="md">Fotos
           <select name="fotosMarkdown"><option value="carpeta">En una carpeta</option><option value="dentro">Incrustadas</option></select></label>

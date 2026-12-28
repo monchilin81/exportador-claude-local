@@ -8,7 +8,7 @@ const pestana = parametros.has('pestana') ? Number(parametros.get('pestana')) : 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let org = null;
-let vista = null; // { tipo:'chat'|'proyecto', titulo, filas:[{id,titulo,sub,usuario}], chat?, proyecto? }
+let vista = null; // { tipo:'chat'|'proyecto'|'todos', titulo, filas:[{id,titulo,sub,usuario}], chat?, proyecto? }
 let marcados = new Set();
 let cancelado = false;
 let trabajando = false;
@@ -46,25 +46,28 @@ const leerChat = (id) => json(api(`chat_conversations/${id}?tree=True&rendering_
 
 const lista = (d) => [d, d?.data, d?.conversations, d?.chat_conversations, d?.items].find(Array.isArray) || [];
 
-async function chatsDelProyecto(id) {
+// Pide la lista por páginas; si esa dirección no existe, usa la de reserva, que la da entera.
+async function listaDeChats(porPaginas, entera, avance = () => {}) {
   const todos = new Map();
   const TAM = 50;
   try {
     for (let salto = 0, n = 0; n < 400; n++) {
-      const d = await json(api(`projects/${id}/conversations_v2?limit=${TAM}&offset=${salto}`));
+      const d = await json(api(`${porPaginas}?limit=${TAM}&offset=${salto}`));
       const pag = lista(d);
       const antes = todos.size;
       for (const c of pag) if (c.uuid) todos.set(c.uuid, c);
       salto += pag.length;
       const mas = d?.has_more ?? d?.pagination?.has_more;
-      if (!pag.length || todos.size === antes || mas === false || (mas == null && pag.length < TAM)) break;
+      avance(todos.size);
+      if (!pag.length || todos.size === antes || mas === false) break; // sin ese dato, sigue hasta una página sin nada nuevo
     }
   } catch (e) {
-    if (e.estado !== 404) throw e;
-    for (const c of lista(await json(api(`projects/${id}/conversations`)))) if (c.uuid) todos.set(c.uuid, c);
+    if (![400, 404, 405, 422].includes(e.estado)) throw e;
+    for (const c of lista(await json(api(entera)))) if (c.uuid) todos.set(c.uuid, c);
   }
   return [...todos.values()].sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
 }
+const chatsDelProyecto = (id) => listaDeChats(`projects/${id}/conversations_v2`, `projects/${id}/conversations`);
 
 const aBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 async function bajar(urls, vale = () => {}) {
@@ -129,7 +132,7 @@ function ponerOpciones() {
 function ajustar() {
   const o = opciones();
   for (const e of formulario.querySelectorAll('[data-vista],[data-formato]')) {
-    e.hidden = (e.dataset.vista && e.dataset.vista !== vista?.tipo) || (e.dataset.formato && !e.dataset.formato.split(' ').includes(o.formato));
+    e.hidden = (e.dataset.vista && !e.dataset.vista.split(' ').includes(vista?.tipo)) || (e.dataset.formato && !e.dataset.formato.split(' ').includes(o.formato));
   }
   $('copiar').hidden = trabajando || vista?.tipo !== 'chat' || ['pdf', 'html'].includes(o.formato);
   $('pista').textContent = o.formato === 'pdf'
@@ -137,6 +140,7 @@ function ajustar() {
     : o.formato !== 'md' || !o.fotos ? '' : o.fotosMarkdown === 'dentro' ? 'Cada foto será una línea larguísima de letras en el archivo. Para verlas sin más, usa PDF o HTML.'
       : 'Si hay fotos, baja un ZIP. Descomprímelo y no separes el .md de su carpeta de fotos.';
   $('exportar').disabled = trabajando || !marcados.size;
+  for (const b of $('ir').children) b.disabled = trabajando;
   const que = vista?.tipo === 'chat' ? ['mensaje', 'mensajes'] : ['chat', 'chats'];
   $('exportar').textContent = marcados.size ? `Exportar ${marcados.size} ${que[marcados.size === 1 ? 0 : 1]}` : 'Marca algo para exportar';
 }
@@ -163,7 +167,13 @@ const visibles = () => casillas().filter((c) => !c.closest('li').hidden);
 const llano = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 function filtrar() {
   const q = llano($('buscar').value.trim());
-  for (const c of casillas()) { const f = vista.filas[c.dataset.i]; c.closest('li').hidden = !!q && !llano(`${f.titulo} ${f.sub}`).includes(q); }
+  const ver = vista.tipo === 'todos' ? $('filtro').value : '';
+  const entra = (f) => (!ver || (ver === 'marcados' ? marcados.has(f.id) : ver === 'sueltos' ? !f.proyecto : f.proyecto === ver))
+    && (!q || llano(`${f.titulo} ${f.sub}`).includes(q));
+  let n = 0;
+  for (const c of casillas()) { const si = entra(vista.filas[c.dataset.i]); c.closest('li').hidden = !si; n += si; }
+  $('vacio').hidden = n > 0;
+  if (!n && vista.filas.length) aviso(ver === 'marcados' && !q ? 'Todavía no has marcado ningún chat.' : 'No hay nada con esa búsqueda.');
 }
 const marcar = (c, si) => { c.checked = si; marcados[si ? 'add' : 'delete'](vista.filas[c.dataset.i].id); };
 let ultima = null;
@@ -179,6 +189,13 @@ $('filas').addEventListener('click', (e) => {
   ajustar();
 });
 $('buscar').addEventListener('input', filtrar);
+$('filtro').addEventListener('change', filtrar);
+function ponerFiltro(proyectos) {
+  const op = (value, textContent) => Object.assign(document.createElement('option'), { value, textContent });
+  const g = Object.assign(document.createElement('optgroup'), { label: 'De un proyecto' });
+  g.append(...proyectos.map(([id, nombre]) => op(id, nombre)));
+  $('filtro').replaceChildren(op('', 'Todos los chats'), op('sueltos', 'Sin proyecto'), op('marcados', 'Solo los marcados'), ...(proyectos.length ? [g] : []));
+}
 
 function rapidos() {
   const b = [['Todos', () => true], ['Ninguno', () => false]];
@@ -192,17 +209,23 @@ function rapidos() {
 
 function mostrar(v) {
   vista = v;
-  marcados = new Set(v.filas.map((f) => f.id));
+  marcados = new Set(v.tipo === 'todos' ? [] : v.filas.map((f) => f.id)); // de todos los chats, eliges tú
   ultima = null;
   $('titulo').textContent = v.titulo;
   $('detalle').textContent = v.detalle;
   $('buscar').value = '';
+  $('buscar').placeholder = v.tipo === 'todos' ? 'Buscar por título, proyecto o fecha' : 'Buscar';
+  $('filtro').hidden = v.tipo !== 'todos';
   $('estado').textContent = ''; $('fallos').hidden = true;
-  $('vacio').hidden = v.filas.length > 0;
-  if (!v.filas.length) aviso(v.tipo === 'chat' ? 'Este chat no tiene mensajes.' : 'Este proyecto no tiene chats.');
   $('barra').hidden = !v.filas.length;
   formulario.hidden = !v.filas.length;
   rapidos(); pintarFilas(); ajustar();
+  if (!v.filas.length) aviso({ chat: 'Este chat no tiene mensajes.', proyecto: 'Este proyecto no tiene chats.', todos: 'No hay chats en esta cuenta.' }[v.tipo]);
+}
+// Enlaces de arriba para pasar de una lista a otra.
+function enlaces(...cuales) {
+  for (const b of $('ir').children) { b.hidden = !cuales.includes(b.id); b.disabled = false; }
+  $('ir').hidden = false;
 }
 function aviso(...lineas) {
   $('vacio').hidden = false;
@@ -212,21 +235,40 @@ function aviso(...lineas) {
 async function abrirChat(id) {
   const chat = await leerChat(id);
   const proyecto = chat.project?.uuid || chat.project_uuid;
-  $('volver').hidden = !proyecto;
+  enlaces(proyecto && 'volver', 'todos');
   $('volver').onclick = () => intentar(() => abrirProyecto(proyecto));
   const filas = hilo(chat).map((m) => ({ id: m.uuid, usuario: m.sender === 'human', titulo: m.sender === 'human' ? 'Tú' : 'Claude', sub: resumen(m) }));
   mostrar({ tipo: 'chat', titulo: chat.name || 'Chat sin título', detalle: `${filas.length} mensajes`, filas, chat });
 }
 async function abrirProyecto(id) {
-  $('volver').hidden = true;
   const [proyecto, chats] = await Promise.all([json(api(`projects/${id}`)), chatsDelProyecto(id)]);
   const filas = chats.map((c) => ({ id: c.uuid, titulo: c.name || 'Chat sin título', sub: fecha(c.updated_at) }));
+  enlaces('todos', 'proyectos');
   mostrar({ tipo: 'proyecto', titulo: proyecto.name || 'Proyecto', detalle: `Proyecto con ${filas.length} chats`, filas, proyecto: { ...proyecto, uuid: id } });
+}
+async function abrirTodos() {
+  $('titulo').textContent = 'Todos tus chats';
+  $('detalle').textContent = '';
+  const [chats, proyectos] = await Promise.all([
+    listaDeChats('chat_conversations_v2', 'chat_conversations', (n) => aviso(`Leyendo la lista: ${n} chats…`)),
+    json(api('projects')).then(lista, () => []), // solo sirve para poner nombre a los proyectos
+  ]);
+  const nombres = new Map(proyectos.map((p) => [p.uuid, p.name || 'Proyecto sin nombre']));
+  const filas = chats.map((c) => {
+    const proyecto = c.project?.uuid || c.project_uuid || '';
+    if (proyecto && !nombres.has(proyecto)) nombres.set(proyecto, c.project?.name || 'Otro proyecto');
+    return { id: c.uuid, proyecto, titulo: c.name || 'Chat sin título', sub: [fecha(c.updated_at), nombres.get(proyecto)].filter(Boolean).join(' · ') };
+  });
+  const usados = new Set(filas.map((f) => f.proyecto));
+  ponerFiltro([...nombres].filter(([id]) => usados.has(id)).sort((a, b) => a[1].localeCompare(b[1], 'es')));
+  enlaces('proyectos');
+  mostrar({ tipo: 'todos', titulo: 'Todos tus chats', detalle: `${filas.length} chats. Marca los que quieras guardar.`, filas });
 }
 async function elegirProyecto() {
   const proyectos = lista(await json(api('projects'))).filter((p) => p.uuid);
   $('titulo').textContent = 'Elige un proyecto';
-  $('detalle').textContent = 'Para exportar un chat suelto, ábrelo en Claude y pulsa «Exportar chat».';
+  $('detalle').textContent = 'Se guardan sus chats, sus instrucciones y sus archivos.';
+  enlaces('todos');
   if (!proyectos.length) return aviso('No hay proyectos en esta cuenta.');
   $('vacio').hidden = true;
   $('filas').replaceChildren(...proyectos.map((p) => {
@@ -238,10 +280,14 @@ async function elegirProyecto() {
   }));
 }
 async function intentar(f) {
-  $('filas').replaceChildren(); $('barra').hidden = true; formulario.hidden = true;
+  if (trabajando) return;
+  cancelado = false;
+  $('filas').replaceChildren(); $('barra').hidden = true; formulario.hidden = true; $('ir').hidden = true;
   aviso('Leyendo…');
   try { await f(); } catch (e) { aviso(e.message); }
 }
+$('todos').addEventListener('click', () => intentar(abrirTodos));
+$('proyectos').addEventListener('click', () => intentar(elegirProyecto));
 
 /* ---------- Exportar ---------- */
 
@@ -409,8 +455,9 @@ async function ejecutar(copiar) {
     if (!chats.length) throw new Error('No se ha podido leer ningún chat.');
     $('estado').textContent = 'Creando el documento…';
     await espera(30);
-    const titulo = vista.titulo;
-    const nombre = nombreCon(titulo, op.nombre, vista.tipo === 'chat' ? vista.chat.updated_at : null);
+    const uno = vista.tipo === 'todos' && chats.length === 1 ? chats[0] : null;
+    const titulo = uno?.titulo ?? (vista.tipo === 'todos' ? 'Chats de Claude' : vista.titulo);
+    const nombre = nombreCon(titulo, op.nombre, vista.tipo === 'chat' ? vista.chat.updated_at : uno?.actualizado);
     if (copiar) {
       revisar = documento(op.formato, chats, op, titulo);
       await navigator.clipboard.writeText(revisar.replace(/^\ufeff/, ''));
@@ -456,6 +503,6 @@ else {
     const tipo = parametros.get('tipo'); const id = parametros.get('id');
     if (tipo === 'chat') await abrirChat(id);
     else if (tipo === 'proyecto') await abrirProyecto(id);
-    else await elegirProyecto();
+    else await abrirTodos();
   });
 }

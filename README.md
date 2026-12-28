@@ -27,7 +27,7 @@ Some exporters build the PDF on their own server, so your messages and photos ha
 
 ## What it does
 
-- **One chat or a whole project**, with only the chats or messages you pick.
+- **One chat, a whole project, or any mix of your chats**: search the full list, in or out of projects, and tick the ones you want.
 - **Photos** and attached files.
 - **Artifacts as pictures** (HTML, React, Mermaid, SVG), not as code. In Markdown, the text they show goes underneath.
 - **Project instructions and files.**
@@ -40,7 +40,7 @@ Some exporters build the PDF on their own server, so your messages and photos ha
 3. Click **Load unpacked** and choose the `exportador-claude-local` folder.
 4. Reload Claude if it was already open.
 
-Open a chat or a project in Claude and click the **Exportar** button, bottom right.
+Open a chat or a project in Claude and click the **Exportar** button, bottom right. From Claude's home page, the same button lists all your chats.
 
 **Update:** download the new zip, replace the files in the same folder and press the reload button in `brave://extensions`.
 

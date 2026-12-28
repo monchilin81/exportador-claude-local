@@ -6,7 +6,7 @@
 (() => {
   const U = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
   const RUTAS = [
-    new RegExp(`^/api/organizations/${U}/(projects|chat_conversations|conversations|files)(/|$)`, 'i'),
+    new RegExp(`^/api/organizations/${U}/(projects|chat_conversations|chat_conversations_v2|conversations|files)(/|$)`, 'i'),
     new RegExp(`^/api/${U}/files/`, 'i'),
   ];
   const TROZO = 24 * 1024 * 1024; // los mensajes entre pestañas tienen un máximo de 64 MB
@@ -73,7 +73,7 @@
     return true;
   });
 
-  // Botón dentro de claude.ai (solo en chats y proyectos).
+  // Botón dentro de claude.ai: en chats, en proyectos y en las páginas que los listan.
   const caja = document.createElement('div');
   caja.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:2147483000;display:none';
   const raiz = caja.attachShadow({ mode: 'closed' });
@@ -92,8 +92,9 @@
 
   const pintar = () => {
     const { tipo } = donde();
-    caja.style.display = tipo === 'inicio' ? 'none' : 'block';
-    const texto = tipo === 'proyecto' ? 'Exportar proyecto' : 'Exportar chat';
+    const listado = /^\/(new|recents|chats|projects)?\/?$/.test(location.pathname) && !!org();
+    caja.style.display = tipo === 'inicio' && !listado ? 'none' : 'block';
+    const texto = { proyecto: 'Exportar proyecto', chat: 'Exportar chat', inicio: 'Exportar chats' }[tipo];
     if (boton.textContent !== texto) boton.textContent = texto;
   };
   pintar();

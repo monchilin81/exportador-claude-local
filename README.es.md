@@ -27,7 +27,7 @@ Algunos exportadores crean el PDF en su propio servidor, así que antes tienen q
 
 ## Qué hace
 
-- **Un chat o un proyecto entero**, solo con los chats o mensajes que elijas.
+- **Un chat, un proyecto entero o los chats que quieras**: busca en la lista completa, estén o no en un proyecto, y marca los que te interesen.
 - **Fotos** y archivos adjuntos.
 - **Artefactos como imagen** (HTML, React, Mermaid, SVG), no como código. En Markdown, debajo va el texto que se lee en ellos.
 - **Instrucciones y archivos del proyecto.**
@@ -40,7 +40,7 @@ Algunos exportadores crean el PDF en su propio servidor, así que antes tienen q
 3. Pulsa **Cargar descomprimida** y elige la carpeta `exportador-claude-local`.
 4. Recarga Claude si ya lo tenías abierto.
 
-Abre un chat o un proyecto en Claude y pulsa el botón **Exportar**, abajo a la derecha.
+Abre un chat o un proyecto en Claude y pulsa el botón **Exportar**, abajo a la derecha. En el inicio de Claude, ese mismo botón enseña todos tus chats.
 
 **Actualizar:** descarga el zip nuevo, sustituye los archivos de la misma carpeta y pulsa recargar en `brave://extensions`.
 

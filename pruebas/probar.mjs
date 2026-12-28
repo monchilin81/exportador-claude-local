@@ -79,7 +79,7 @@ const dibujos = chat(91, 'Dibujos', [d1, men('assistant', [
 dibujos.project = null; delete dibujos.project_uuid;
 const especial = chat(90, 'Grande', [fgr]); especial.project = null; delete especial.project_uuid;
 
-const pedidos = []; let limite = 1;
+const pedidos = []; let limite = 1, sinV2 = false;
 const dir = mkdtempSync(path.join(tmpdir(), 'exp-'));
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', `${dir}/k`, '-out', `${dir}/c`, '-days', '2', '-subj', '/CN=claude.ai'], { stdio: 'ignore' });
 const srv = https.createServer({ key: readFileSync(`${dir}/k`), cert: readFileSync(`${dir}/c`) }, (q, r) => {
@@ -93,6 +93,9 @@ const srv = https.createServer({ key: readFileSync(`${dir}/k`), cert: readFileSy
   if (p === `/api/organizations/${ORG}/projects`) return js([{ uuid: PROY, name: 'Señales' }]);
   if (p === `/api/organizations/${ORG}/projects/${PROY}`) return js({ uuid: PROY, name: 'Señales', description: 'Asignatura', prompt_template: 'Responde en español.' });
   if (p.endsWith('/conversations_v2')) { const o = +u.searchParams.get('offset'), l = +u.searchParams.get('limit'); return js({ data: chats.slice(o, o + l).map(({ chat_messages, ...c }) => c), pagination: { has_more: o + l < chats.length } }); }
+  const cabezas = [...chats, especial, dibujos].map(({ chat_messages, ...c }) => c);
+  if (p.endsWith('/chat_conversations_v2')) { if (sinV2) return js({}, 404); const o = +u.searchParams.get('offset'); return js({ data: cabezas.slice(o, o + 30) }); } // da menos de lo pedido y no dice si hay más
+  if (p.endsWith('/chat_conversations')) return js(cabezas);
   if (p.endsWith('/docs')) return js([{ uuid: id(60), file_name: 'temario.md', content: '# Temario' }]);
   if (p.endsWith(`/projects/${PROY}/files`)) return js([{ file_uuid: F3, file_name: 'plano.png', file_kind: 'image', preview_url: `/api/${ORG}/files/${F3}/preview` }]);
   if ((m = p.match(/chat_conversations\/([^/]+)$/))) {
@@ -210,6 +213,28 @@ try {
   await poner(e, { formato: 'csv', contexto: false, unir: 'si' });
   r = await exportar(e); t = readFileSync(r.archivos[0], 'utf8'); assert(t.includes(`"'=1+1"`) && t.trim().split('\r\n').length === 5); ok('CSV: sin fórmulas ejecutables');
   await poner(e, { formato: 'json' }); r = await exportar(e); assert.equal(JSON.parse(readFileSync(r.archivos[0], 'utf8')).chats.length, 2); ok('JSON válido con los 2 chats elegidos');
+
+  console.log('Todos los chats');
+  await e.click('#todos'); await e.waitForSelector('text=64 chats. Marca');
+  const vistos = () => e.$$eval('#filas li:not([hidden])', (l) => l.length);
+  assert.equal(await e.locator('#filas input:checked').count(), 0); assert(await e.locator('#exportar').isDisabled()); ok('lista los 64 chats de la cuenta, sin marcar ninguno');
+  await e.selectOption('#filtro', 'sueltos'); assert.equal(await vistos(), 2);
+  await e.selectOption('#filtro', { label: 'Señales' }); assert.equal(await vistos(), 62); ok('filtra los que no son de un proyecto y los de uno concreto');
+  await e.selectOption('#filtro', ''); await e.fill('#buscar', 'dibuj'); assert.equal(await vistos(), 1); await e.click('#filas li:not([hidden]) label');
+  await e.fill('#buscar', 'nada de nada'); assert.equal(await vistos(), 0); assert((await e.textContent('#vacio')).includes('No hay nada'));
+  await e.fill('#buscar', ''); assert.equal(await e.textContent('#exportar'), 'Exportar 1 chat'); ok('busca por título y lo marcado se mantiene al cambiar la búsqueda');
+  await e.screenshot({ path: `${SAL}/pantalla-todos.png` });
+  await poner(e, { formato: 'txt', fotos: false, artefactos: false, archivos: false, unir: 'no' });
+  r = await exportar(e); assert.equal(path.basename(r.archivos[0]), 'Dibujos.txt'); ok('un chat suelto se guarda con su nombre');
+  await e.fill('#buscar', 'senal'); await e.click('#rapidos button:has-text("Todos")'); assert.equal(await e.textContent('#exportar'), 'Exportar 63 chats');
+  await e.click('#rapidos button:has-text("Ninguno")'); await e.fill('#buscar', 'chat 20'); await e.click('#filas li:not([hidden]) label'); await e.fill('#buscar', '');
+  await e.selectOption('#filtro', 'marcados'); assert.equal(await vistos(), 2);
+  r = await exportar(e); z = abrirZip(r.archivos[0]); assert.equal(path.basename(r.archivos[0]), 'Chats de Claude.zip');
+  assert.deepEqual(execFileSync('ls', [z], { encoding: 'utf8' }).trim().split('\n').sort(), ['Chat 20.txt', 'Dibujos.txt']); ok('mezcla un chat de proyecto y uno suelto en el mismo ZIP');
+  await poner(e, { fotos: true, artefactos: true, archivos: true });
+  sinV2 = true;
+  const w = await abrirDesde('https://claude.ai/new'); assert((await w.e.textContent('#detalle')).startsWith('64 chats')); ok('desde el inicio de Claude, y con la dirección de reserva, salen los mismos');
+  await w.e.click('#proyectos'); await w.e.click('#filas button:has-text("Señales")'); await w.e.waitForSelector('text=Proyecto con 62 chats'); ok('desde ahí también se elige un proyecto entero');
 
   console.log('Artefactos');
   const v = await abrirDesde(`https://claude.ai/chat/${id(91)}`);
