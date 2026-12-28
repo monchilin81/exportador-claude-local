@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera docs/index.html (inglés) y docs/es/index.html (español) desde una sola plantilla.
 Uso: python3 herramientas/web.py   (los textos están en EN y ES, abajo; se cambian ahí, nunca en los .html).
-La web no carga nada de otros sitios: letra propia, sin analítica y con las conexiones bloqueadas (CSP)."""
+La web no carga nada de otros sitios: letra del sistema, sin analítica y con las conexiones bloqueadas (CSP)."""
 import json
 from pathlib import Path
 
@@ -46,7 +46,7 @@ def papel(x, y):
             f'<path class="renglon" d="M{x + 12} {y + 17}h26M{x + 12} {y + 31}h26M{x + 12} {y + 45}h15"/>')
 
 def caja(x, y, w, texto, c=""):
-    return f'<rect class="caja {c}" x="{x}" y="{y}" width="{w}" height="50" rx="14"/><text class="{c}" x="{x + w / 2:g}" y="{y + 31}">{texto}</text>'
+    return f'<rect class="caja {c}" x="{x}" y="{y}" width="{w}" height="50" rx="10"/><text class="{c}" x="{x + w / 2:g}" y="{y + 31}">{texto}</text>'
 
 def camino_con(t):
     return (f'<svg viewBox="0 0 480 330" role="img" aria-label="{t["con_alt"]}">{caja(20, 6, 150, "Claude")}{caja(300, 6, 170, t["su_servidor"], "f")}'
@@ -87,7 +87,7 @@ def pagina(t, raiz):
 <html lang="{t["lang"]}">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t["titulo"]}</title>
   <meta name="description" content="{t["descripcion"]}">

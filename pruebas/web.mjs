@@ -7,7 +7,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 const { chromium } = await import(process.env.PLAYWRIGHT);
 const DOCS = path.resolve(import.meta.dirname, '../docs'), SAL = path.resolve(process.argv[2]); mkdirSync(SAL, { recursive: true });
-const TIPO = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2' };
+const TIPO = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png' };
 const srv = http.createServer((q, r) => {
   let p = path.join(DOCS, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (p.endsWith('/') || !path.extname(p)) p = path.join(p, 'index.html');
   try { const d = readFileSync(p); r.writeHead(200, { 'content-type': TIPO[path.extname(p).slice(1)] || 'text/plain' }); r.end(d); } catch { r.writeHead(404); r.end(); }
@@ -24,8 +24,8 @@ try {
     p.on('request', (q) => !q.url().startsWith(B) && !q.url().startsWith('blob:') && fuera.push(q.url())); p.on('response', (r) => r.status() >= 400 && fallos.push(r.url()));
     await p.goto(B + ruta); const alto = await p.evaluate(() => document.body.scrollHeight);
     for (let y = 0; y < alto; y += 500) { await p.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y); await p.waitForTimeout(60); }
-    assert(await p.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth))); assert.equal(await p.evaluate(() => document.fonts.check('16px "SN Pro"')), true);
-    ok(`${len}: imágenes y letra cargan`);
+    assert(await p.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth)));
+    ok(`${len}: las imágenes cargan`);
     await ctx.setOffline(true);
     for (const f of ['html', 'md', 'csv', 'json', 'txt']) {
       await p.check(`input[value=${f}]`);
